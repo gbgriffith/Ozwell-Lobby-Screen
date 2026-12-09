@@ -4,7 +4,7 @@ The slideshow on the front desk lobby TV. The design (layout, fonts, colors, hol
 
 ## Everyday changes: use the hub
 
-Hub → **Front desk → Lobby TV** (the front desk sign-in, owner and managers can open it).
+Hub → **Operations → Screens → Lobby TV** (Gemi and the managers: Grace, Becky, Tessa), or the **Lobby TV** tab on the front desk sign-in.
 
 - **Slides**: photos and the caption beside each one, order, on/off, seconds on screen, start and end dates. Several photos on one slide = a different one each week; photos with dates (like holiday photos) show only in their dates.
 - **Banners + QR**: the strip across the bottom. Paste a link and the QR code is made for you.
