@@ -10,7 +10,7 @@ Hub → **Operations → Screens → Lobby TV** (Gemi and the managers: Grace, B
 - **Banners + QR**: the strip across the bottom. Paste a link and the QR code is made for you.
 - **Schedule picture**: upload the new month's schedule.
 - **Birthdays**: names and dates; the birthday slide shows on those days.
-- **Greeting + look**: the line above "Good morning" and holiday decorations on/off.
+- **Greeting + look**: the line above "Good morning" and the design: Christmas, Winter, Valentine's, Spring, Summer, Fall or Plain, or Auto to switch with the calendar. The season styles are in the "Season designs" style block in `index.html`.
 - **History**: every save, with who made it. "Put this back" restores any earlier version.
 
 The hub shows a live preview before you save. After saving, the TV picks it up within 2 minutes. If the wifi drops, the TV keeps showing the last content it loaded.

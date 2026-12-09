@@ -370,12 +370,59 @@ body.full-on #banners .pil-banner { opacity: 0 !important; }
 .pil-qr svg { display: block; width: 100%; height: 100%; }
 .slide.full.sched { background: #F4F1EA; }
 .slide.full.sched img { object-fit: contain; }
-body.no-holiday .garland, body.no-holiday .ornaments, body.no-holiday .snow, body.no-holiday .plaid { display: none; }
-body.no-holiday .panel { padding-top: 64px !important; }
-body.no-holiday .slide.bday { padding-top: 80px !important; }
-body.no-holiday .balloons { top: 50px !important; }
-body.no-holiday .slide.newcls { padding-top: 72px; }
-body.no-holiday .pil-banner { left: 0; right: 0; bottom: 0; border-radius: 0; }
+
+/* ===== Season designs (hub → Lobby TV → Greeting + look). "holiday" is the Christmas look above. ===== */
+body:not(.theme-holiday) .garland, body:not(.theme-holiday) .ornaments { display: none; }
+body:not(.theme-holiday) .panel { padding-top: 64px !important; }
+body:not(.theme-holiday) .slide.bday { padding-top: 80px !important; }
+body:not(.theme-holiday) .balloons { top: 50px !important; }
+body:not(.theme-holiday) .slide.newcls { padding-top: 72px; }
+body:not(.theme-holiday) .plaid { background-image: none !important; background: var(--t-frame) !important; }
+body:not(.theme-holiday) .plaid::after { box-shadow: 0 0 0 3px rgba(255,255,255,0.85) !important; }
+body:not(.theme-holiday) .snow { opacity: 1; }
+body.theme-plain .plaid, body.theme-plain .snow { display: none; }
+body.theme-plain .pil-banner { left: 0; right: 0; bottom: 0; border-radius: 0; }
+body.theme-plain .slide.newcls { padding-bottom: 236px; }
+
+/* brand panel + banner colors outside the holiday look */
+body:not(.theme-holiday) .panel::after { background: var(--t-accent); }
+body:not(.theme-holiday) .panel .eyebrow, body:not(.theme-holiday) .spot .label { color: var(--t-accent) !important; }
+body:not(.theme-holiday) .panel h1, body:not(.theme-holiday) #time, body:not(.theme-holiday) .spot .head { color: #FFFFFF; }
+body:not(.theme-holiday) .panel h1 em, body:not(.theme-holiday) .spot .head em { color: var(--t-accent-lt); }
+body:not(.theme-holiday) .spot .text, body:not(.theme-holiday) #date { color: #D5E1DD !important; }
+body:not(.theme-holiday) .dot.on { background: var(--t-accent) !important; }
+body:not(.theme-holiday) .slide.bday { background: radial-gradient(120% 90% at 30% 20%, var(--t-bday1) 0%, var(--t-bday2) 75%) !important; }
+body:not(.theme-holiday) .slide.newcls { background: radial-gradient(130% 100% at 70% 30%, #FFFFFF 0%, #EEF4F3 70%); }
+body:not(.theme-holiday) .nc-eyebrow, body:not(.theme-holiday) .nc-card li b { color: var(--t-ink); }
+body:not(.theme-holiday) .nc-card { border-top-color: var(--t-ink); border-color: rgba(41,67,89,0.18); }
+body:not(.theme-holiday) .nc-card + .nc-card { border-top-color: #294359; }
+body:not(.theme-holiday) .nc-title em, body:not(.theme-holiday) .nc-who { color: var(--t-ink); }
+body:not(.theme-holiday) .pil-banner { background: linear-gradient(100deg, #294359, #1F3446 60%, #294359); border-color: var(--t-accent); box-shadow: inset 0 0 0 7px rgba(0,0,0,0.18); }
+body:not(.theme-holiday) .pil-photo, body:not(.theme-holiday) .pil-qr { border-color: rgba(255,255,255,0.55); }
+body:not(.theme-holiday) .pil-label { color: var(--t-accent); }
+body:not(.theme-holiday) .pil-label i { background: var(--t-accent); }
+body:not(.theme-holiday) .pil-xmas { color: var(--t-accent-lt); }
+body:not(.theme-holiday) .pil-cta { background: var(--t-accent); color: #1F3446; }
+
+body.theme-plain    { --t-accent: #00ADC9; --t-accent-lt: #6FE0F2; --t-ink: #EF3755; --t-bday1: #EF3755; --t-bday2: #C42540; --t-frame: #294359; }
+body.theme-winter   { --t-accent: #6FE0F2; --t-accent-lt: #B9F1FA; --t-ink: #00ADC9; --t-bday1: #00ADC9; --t-bday2: #1F6F8C; --t-frame: linear-gradient(135deg, #1F3446 0%, #00ADC9 50%, #D5E1DD 100%); }
+body.theme-valentine{ --t-accent: #F59AB0; --t-accent-lt: #FFC9D6; --t-ink: #EF3755; --t-bday1: #EF3755; --t-bday2: #B81E3C; --t-frame: linear-gradient(135deg, #EF3755 0%, #F59AB0 50%, #EF3755 100%); }
+body.theme-spring   { --t-accent: #9ED8A8; --t-accent-lt: #CDEFD3; --t-ink: #2E8A57; --t-bday1: #4FB37A; --t-bday2: #2E7A53; --t-frame: linear-gradient(135deg, #9ED8A8 0%, #F7C6D4 50%, #D5E1DD 100%); }
+body.theme-summer   { --t-accent: #F7C548; --t-accent-lt: #FBE08F; --t-ink: #00ADC9; --t-bday1: #00ADC9; --t-bday2: #0A7F93; --t-frame: linear-gradient(135deg, #00ADC9 0%, #6FE0F2 45%, #F7C548 100%); }
+body.theme-fall     { --t-accent: #E9A23B; --t-accent-lt: #F5CC86; --t-ink: #B5562B; --t-bday1: #C7652F; --t-bday2: #8A3A1C; --t-frame: linear-gradient(135deg, #8A3A1C 0%, #E9A23B 50%, #B5562B 100%); }
+
+/* falling bits: snow (winter, holiday), hearts, petals, leaves, summer sparkles */
+.snow i.fx { border-radius: 0; background: none; animation-name: fxfall; }
+.snow i.fx-heart { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23F59AB0' d='M12 21.6 1.8 11.7A6.2 6.2 0 0 1 12 3.4a6.2 6.2 0 0 1 10.2 8.3Z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.snow i.fx-heart.alt { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23EF3755' d='M12 21.6 1.8 11.7A6.2 6.2 0 0 1 12 3.4a6.2 6.2 0 0 1 10.2 8.3Z'/%3E%3C/svg%3E"); }
+.snow i.fx-petal { border-radius: 70% 0 70% 0; background: #F7C6D4; }
+.snow i.fx-petal.alt { background: #FFFFFF; }
+.snow i.fx-leaf { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E9A23B' d='M12 1c3 4 9 5 9 12a9 9 0 0 1-8 9v2h-2v-2a9 9 0 0 1-8-9c0-7 6-8 9-12Z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.snow i.fx-leaf.alt { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23B5562B' d='M12 1c3 4 9 5 9 12a9 9 0 0 1-8 9v2h-2v-2a9 9 0 0 1-8-9c0-7 6-8 9-12Z'/%3E%3C/svg%3E"); }
+.snow i.fx-spark { border-radius: 50%; background: radial-gradient(circle, #FFF6D0 0%, rgba(247,197,72,0.9) 35%, rgba(247,197,72,0) 70%); animation-name: fxfloat; }
+@keyframes fxfall { 0% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(34px, 560px) rotate(200deg); } 100% { transform: translate(-16px, 1120px) rotate(400deg); } }
+@keyframes fxfloat { 0% { transform: translateY(1120px) scale(0.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-40px) scale(1.1); opacity: 0; } }
+
 </style>
 
 <div class="viewport">
@@ -510,7 +557,7 @@ window.LOBBY_TV_DEFAULT = {"eyebrow": "Happy holidays", "slides": [{"id": "s1", 
 
     var eb = document.getElementById('eyebrow');
     if (eb) eb.textContent = content.eyebrow || 'Welcome';
-    document.body.classList.toggle('no-holiday', content.holiday === false);
+    applyTheme(now);
     banners(now);
     markToday();
     // A preview keeps its place while the draft changes; the TV starts from the top.
@@ -600,6 +647,60 @@ window.LOBBY_TV_DEFAULT = {"eyebrow": "Happy holidays", "slides": [{"id": "s1", 
     }
   }
 
+  // ---- season designs ----
+  // content.theme: 'auto' follows the calendar; or one of THEMES. Older content: holiday:false = plain.
+  var THEMES = ['holiday', 'winter', 'valentine', 'spring', 'summer', 'fall', 'plain'];
+  function autoTheme(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    if ((m === 11 && day >= 25) || m === 12) return 'holiday';
+    if (m === 1) return 'winter';
+    if (m === 2) return day <= 14 ? 'valentine' : 'winter';
+    if (m >= 3 && m <= 5) return 'spring';
+    if (m >= 6 && m <= 8) return 'summer';
+    return 'fall';
+  }
+  function themeFor(c, d) {
+    var t = c && c.theme;
+    if (!t) t = c && c.holiday === false ? 'plain' : 'holiday';
+    if (t === 'auto') t = autoTheme(d);
+    return THEMES.indexOf(t) >= 0 ? t : 'holiday';
+  }
+  var FX = {
+    holiday: { kind: 'snow', n: 42 }, winter: { kind: 'snow', n: 60 }, valentine: { kind: 'heart', n: 26, size: [16, 30] },
+    spring: { kind: 'petal', n: 30, size: [10, 18] }, summer: { kind: 'spark', n: 22, size: [10, 22] },
+    fall: { kind: 'leaf', n: 26, size: [18, 32] }, plain: { kind: 'none', n: 0 }
+  };
+  var current = '';
+  function applyTheme(d) {
+    var t = themeFor(content, d);
+    if (t === current) return;
+    THEMES.forEach(function (x) { document.body.classList.toggle('theme-' + x, x === t); });
+    current = t;
+    var fx = FX[t];
+    document.querySelectorAll('.snow').forEach(function (c) {
+      c.innerHTML = '';
+      for (var k = 0; k < fx.n; k++) {
+        var f = document.createElement('i');
+        if (fx.kind === 'snow') {
+          var size = 4 + Math.random() * 7;
+          f.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+          f.style.animationDuration = (14 + Math.random() * 14) + 's';
+          f.style.animationDelay = (-Math.random() * 28) + 's';
+        } else {
+          var size = fx.size[0] + Math.random() * (fx.size[1] - fx.size[0]);
+          f.className = 'fx fx-' + fx.kind + (k % 2 ? ' alt' : '');
+          f.style.opacity = (0.55 + Math.random() * 0.4).toFixed(2);
+          f.style.animationDuration = (fx.kind === 'spark' ? 10 : 16) + Math.random() * 14 + 's';
+          f.style.animationDelay = (-Math.random() * 30) + 's';
+        }
+        f.style.width = size + 'px'; f.style.height = (fx.kind === 'petal' ? size * 0.7 : size) + 'px';
+        f.style.left = (Math.random() * 100) + '%';
+        c.appendChild(f);
+      }
+    });
+  }
+  setInterval(function () { if (content) applyTheme(new Date()); }, 3600000);
+
   // ---- loading content ----
   var rev = null;
   function use(feed, save) {
@@ -656,17 +757,6 @@ window.LOBBY_TV_DEFAULT = {"eyebrow": "Happy holidays", "slides": [{"id": "s1", 
   keepAwake();
   document.addEventListener('visibilitychange', keepAwake);
 
-  document.querySelectorAll('.snow').forEach(function (c) {
-    for (var k = 0; k < 42; k++) {
-      var f = document.createElement('i'), size = 4 + Math.random() * 7;
-      f.style.width = size + 'px'; f.style.height = size + 'px';
-      f.style.left = (Math.random() * 100) + '%';
-      f.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
-      f.style.animationDuration = (14 + Math.random() * 14) + 's';
-      f.style.animationDelay = (-Math.random() * 28) + 's';
-      c.appendChild(f);
-    }
-  });
 })();
 </script>
 
