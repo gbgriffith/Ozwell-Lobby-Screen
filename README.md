@@ -1,32 +1,32 @@
-[README.md](https://github.com/user-attachments/files/36093594/README.md)
 # Ozwell Lobby Screen
 
-The slideshow on the front desk lobby TV. Everything (text, photos, fonts) lives in one file: `index.html`.
+The slideshow on the front desk lobby TV. The design (layout, fonts, colors, holiday decorations, animations) lives in `index.html`. **The content now comes from the Ozwell Hub**, so nobody has to edit this file for everyday changes.
 
-## How to make a change
+## Everyday changes: use the hub
 
-1. Open `index.html` here on GitHub and click the pencil icon (Edit).
-2. Use **Ctrl/Cmd + F** to find the words you want to change (class names, times, instructor names, banner text).
-3. Change only the words between the tags. Leave the `<` `>` parts alone.
-4. Click **Commit changes** and write a short note, like "Update Thursday Hot Room times."
-5. Netlify publishes the new version in about a minute. Refresh the TV.
+Hub → **Front desk → Lobby TV** (the front desk sign-in, owner and managers can open it).
 
-Tip: the file is large because the photos are built in. If the editor feels slow, scroll with Find rather than by hand.
+- **Slides**: photos and the caption beside each one, order, on/off, seconds on screen, start and end dates. Several photos on one slide = a different one each week; photos with dates (like holiday photos) show only in their dates.
+- **Banners + QR**: the strip across the bottom. Paste a link and the QR code is made for you.
+- **Schedule picture**: upload the new month's schedule.
+- **Birthdays**: names and dates; the birthday slide shows on those days.
+- **Greeting + look**: the line above "Good morning" and holiday decorations on/off.
+- **History**: every save, with who made it. "Put this back" restores any earlier version.
 
-## Where things are
+The hub shows a live preview before you save. After saving, the TV picks it up within 2 minutes. If the wifi drops, the TV keeps showing the last content it loaded.
 
-| What | Search for |
-|---|---|
-| New classes slide | `newcls` |
-| PiLattes banner | `pil-banner` |
-| Birthdays | `bday` |
-| Slide captions (Train, Recover, Strength…) | the caption text itself |
-| How long a slide stays up | `data-dur` (milliseconds, 25000 = 25 sec) |
-| Slide that ends on a date | `data-until` (YYYY-MM-DD) |
+Put `*stars*` around words to show them in the accent style (italic on captions, script on banners).
+
+## Design changes: edit this file
+
+Styles are in the `<style>` blocks at the top; the decorations (garland, ornaments, snow, plaid frame) are just inside `<div class="stage">`. The script at the bottom draws the slides from the hub content, so leave it as is unless you're changing how slides work.
+
+The same file is also served by the hub at `ozwellfitness.com/staff/lobby-tv.html` for the editor's preview. After a design change here, ask Becky (or Claude) to copy it to the hub too (`public/lobby-tv.html` in the hub repo) so the preview matches.
+
+Useful for testing: `?preview=1` (waits for the hub editor), `?feed=some-file.json` (shows content from a file instead of the hub).
 
 ## Rules
 
-- Promotions and pricing need Gemi's approval before they go up.
 - Don't change the logo.
 - Brand colors: Dark Blue `#294359`, Cool Blue `#00ADC9`, Hot Red `#EF3755`.
-- Made a mistake? Open **History**, find the last good version, and restore it.
+- Made a mistake in this file? Open **History** on GitHub, find the last good version, and restore it. Content mistakes are undone in the hub's History.
